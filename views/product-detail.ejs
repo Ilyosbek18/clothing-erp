@@ -1,0 +1,57 @@
+<%- include('partials/header', { title: product.name + " — UzCloth" }) %>
+
+<section class="product-detail-page">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="/">Bosh sahifa</a> →
+      <a href="/products">Mahsulotlar</a> →
+      <span><%= product.name %></span>
+    </div>
+
+    <div class="product-detail-grid">
+      <div class="product-detail-img">
+        <img src="<%= product.image %>" alt="<%= product.name %>">
+      </div>
+
+      <div class="product-detail-info">
+        <span class="product-cat"><%= product.category %></span>
+        <h1><%= product.name %></h1>
+        <p class="product-desc"><%= product.description %></p>
+
+        <div class="detail-stats">
+          <div class="detail-stat">
+            <span class="label">Narx (dona)</span>
+            <span class="value price-big"><%= product.price.toLocaleString() %> so'm</span>
+          </div>
+          <div class="detail-stat">
+            <span class="label">Minimal buyurtma</span>
+            <span class="value"><%= product.minOrder %> dona</span>
+          </div>
+          <div class="detail-stat">
+            <span class="label">Omborda mavjud</span>
+            <span class="value green"><%= product.stock %> dona ✓</span>
+          </div>
+          <div class="detail-stat">
+            <span class="label">Jami narx (min)</span>
+            <span class="value"><%= (product.price * product.minOrder).toLocaleString() %> so'm</span>
+          </div>
+        </div>
+
+        <div class="detail-btns">
+          <a href="/contact?product=<%= product.name %>" class="btn btn-primary btn-lg">
+            📦 Buyurtma berish
+          </a>
+          <a href="/products" class="btn btn-outline btn-lg">← Orqaga</a>
+        </div>
+
+        <div class="delivery-info">
+          <div>🚚 24–48 soat ichida yetkazib berish</div>
+          <div>🔒 Xavfsiz to'lov tizimi</div>
+          <div>↩️ 7 kun ichida qaytarish</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,138 @@
+<%- include('partials/header', { title: "UzCloth — Ulgurji Kiyim-Kechak" }) %>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <span class="badge">🇺🇿 O'zbekiston #1 ulgurji savdogari</span>
+      <h1>Sifatli kiyim-kechak — <span class="highlight">ulgurji narxda</span></h1>
+      <p>ERP, CRM va WMS tizimlar orqali boshqariladigan zamonaviy bulut platformasi. Buyurtmangizni real vaqtda kuzating.</p>
+      <div class="hero-btns">
+        <a href="/products" class="btn btn-primary btn-lg">Mahsulotlarni ko'rish</a>
+        <a href="/contact" class="btn btn-outline btn-lg">Biz bilan bog'laning</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>500+</strong><span>Mahsulot turi</span></div>
+        <div class="stat"><strong>1200+</strong><span>Doimiy mijoz</span></div>
+        <div class="stat"><strong>8</strong><span>Viloyat</span></div>
+        <div class="stat"><strong>99.9%</strong><span>Xizmat uzluksizligi</span></div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-img-wrap">
+        <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=600&h=500&fit=crop" alt="Kiyim-kechak kolleksiyasi">
+        <div class="hero-img-badge">
+          <span>☁️ AWS Cloud</span>
+          <span class="dot green-dot"></span>
+          <span>Online</span>
+        </div>
+        <div class="hero-img-stats">
+          <div>📦 WMS <strong>Faol</strong></div>
+          <div>👥 CRM <strong>Faol</strong></div>
+          <div>📊 ERP <strong>Faol</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="container">
+    <h2 class="section-title">Nima uchun UzCloth?</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🚀</div>
+        <h3>Tezkor yetkazib berish</h3>
+        <p>Toshkent va barcha viloyatlarga 24–48 soat ichida yetkazib berish xizmati</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Xavfsiz platforma</h3>
+        <p>AWS VPC, SSL va ko'p darajali xavfsizlik tizimi orqali ma'lumotlaringiz himoyalangan</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3>Real-vaqt kuzatuv</h3>
+        <p>Buyurtma va ombor qoldiqlarini istalgan qurilmadan kuzatib boring</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3>Qulay narxlar</h3>
+        <p>Ulgurji buyurtmalar uchun maxsus chegirmalar va hamkorlik shartlari</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌐</div>
+        <h3>Bulut texnologiyasi</h3>
+        <p>AWS infrastrukturasida ishlaydi — hech qachon uzilish bo'lmaydi</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤝</div>
+        <h3>24/7 Qo'llab-quvvatlash</h3>
+        <p>Har qanday savolingizga tez va professional javob oling</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="featured-products">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Mashhur mahsulotlar</h2>
+      <a href="/products" class="btn btn-outline">Barchasini ko'rish →</a>
+    </div>
+    <div class="products-grid">
+      <% featured.forEach(product => { %>
+      <div class="product-card">
+        <div class="product-img">
+          <img src="<%= product.image %>" alt="<%= product.name %>" loading="lazy">
+        </div>
+        <div class="product-info">
+          <span class="product-cat"><%= product.category %></span>
+          <h3><%= product.name %></h3>
+          <p><%= product.description %></p>
+          <div class="product-footer">
+            <div class="price">
+              <strong><%= product.price.toLocaleString() %> so'm</strong>
+              <small>Min: <%= product.minOrder %> dona</small>
+            </div>
+            <a href="/products/<%= product.id %>" class="btn btn-sm">Batafsil</a>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-content">
+        <h2>Biz haqimizda</h2>
+        <p>UzCloth 2015 yildan beri O'zbekiston bo'ylab kiyim-kechak ulgurji yetkazib berish sohasida faoliyat yuritib kelmoqda. Zamonaviy bulut texnologiyalari yordamida qurilgan platformamiz mijozlarga real vaqtda buyurtma berish, ombor qoldiqlarini kuzatish va moliyaviy hisobotlarni ko'rish imkonini beradi.</p>
+        <p>Bizning ERP, CRM va WMS tizimlarimiz AWS bulut platformasida joylashgan bo'lib, 99.9% xizmat uzluksizligini kafolatlaydi.</p>
+        <a href="/contact" class="btn btn-primary">Hamkorlik qilish</a>
+      </div>
+      <div class="about-stats">
+        <div class="about-stat"><div class="num">2015</div><div class="label">Tashkil etilgan yil</div></div>
+        <div class="about-stat"><div class="num">1200+</div><div class="label">Doimiy mijozlar</div></div>
+        <div class="about-stat"><div class="num">8</div><div class="label">Viloyat filiali</div></div>
+        <div class="about-stat"><div class="num">500+</div><div class="label">Mahsulot turi</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+    <h2>Hamkorlikka tayyor bo'ldi?</h2>
+    <p>Bugun ro'yxatdan o'ting va birinchi buyurtmangizga 10% chegirma oling</p>
+    <a href="/contact" class="btn btn-white btn-lg">Hoziroq bog'laning</a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

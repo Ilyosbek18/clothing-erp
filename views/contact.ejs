@@ -1,0 +1,104 @@
+<%- include('partials/header', { title: "Aloqa — UzCloth" }) %>
+
+<section class="page-hero">
+  <div class="container">
+    <h1>Biz bilan bog'laning</h1>
+    <p>Buyurtma berish yoki hamkorlik uchun murojaat qiling</p>
+  </div>
+</section>
+
+<section class="contact-page">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Form -->
+      <div class="contact-form-wrap">
+        <% if (sent) { %>
+        <div class="success-msg">
+          ✅ Xabaringiz yuborildi! Tez orada bog'lanamiz.
+        </div>
+        <% } else { %>
+        <h2>Buyurtma yoki savol</h2>
+        <form method="POST" action="/contact" class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Ism *</label>
+              <input type="text" name="name" required placeholder="Ismingiz">
+            </div>
+            <div class="form-group">
+              <label>Kompaniya</label>
+              <input type="text" name="company" placeholder="Kompaniya nomi">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Telefon *</label>
+              <input type="tel" name="phone" required placeholder="+998 90 123 45 67">
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" name="email" placeholder="email@example.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Xabar *</label>
+            <textarea name="message" rows="5" required placeholder="Qaysi mahsulot, qancha miqdor kerak..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg">📤 Yuborish</button>
+        </form>
+        <% } %>
+      </div>
+
+      <!-- Info -->
+      <div class="contact-info">
+        <h2>Aloqa ma'lumotlari</h2>
+        <div class="info-items">
+          <div class="info-item">
+            <span class="info-icon">📍</span>
+            <div>
+              <strong>Manzil</strong>
+              <p>Toshkent sh., Yunusobod tumani, Amir Temur ko'chasi 15</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">📞</span>
+            <div>
+              <strong>Telefon</strong>
+              <p>+998 71 123 45 67</p>
+              <p>+998 90 123 45 67 (WhatsApp)</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">✉️</span>
+            <div>
+              <strong>Email</strong>
+              <p>info@uzcloth.uz</p>
+              <p>sales@uzcloth.uz</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">🕐</span>
+            <div>
+              <strong>Ish vaqti</strong>
+              <p>Dushanba – Juma: 9:00 – 18:00</p>
+              <p>Shanba: 9:00 – 14:00</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cloud-info-box">
+          <h3>☁️ Bulut platformamiz</h3>
+          <p>Buyurtmalaringizni real vaqtda kuzatish uchun bizning AWS-ga asoslangan ERP/CRM tizimimizdan foydalaning.</p>
+          <div class="cloud-badges">
+            <span>AWS EC2</span>
+            <span>SSL Sertifikat</span>
+            <span>99.9% Uptime</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,69 @@
+<%- include('partials/header', { title: "Mahsulotlar — UzCloth" }) %>
+
+<section class="page-hero">
+  <div class="container">
+    <h1>Mahsulotlar katalogi</h1>
+    <p>500+ turdagi kiyim-kechak — ulgurji narxda</p>
+  </div>
+</section>
+
+<section class="products-page">
+  <div class="container">
+
+    <!-- Filter bar -->
+    <div class="filter-bar">
+      <form method="GET" action="/products" class="filter-form">
+        <input
+          type="text"
+          name="search"
+          placeholder="Mahsulot qidirish..."
+          value="<%= search || '' %>"
+          class="search-input"
+        >
+        <select name="category" class="category-select">
+          <option value="">Barcha kategoriyalar</option>
+          <% categories.forEach(cat => { %>
+          <option value="<%= cat %>" <%= category === cat ? 'selected' : '' %>><%= cat %></option>
+          <% }) %>
+        </select>
+        <button type="submit" class="btn btn-primary">Qidirish</button>
+        <a href="/products" class="btn btn-outline">Tozalash</a>
+      </form>
+      <span class="result-count"><%= products.length %> mahsulot topildi</span>
+    </div>
+
+    <!-- Products grid -->
+    <% if (products.length === 0) { %>
+    <div class="empty-state">
+      <p>😔 Hech qanday mahsulot topilmadi</p>
+      <a href="/products" class="btn btn-primary">Barchasini ko'rish</a>
+    </div>
+    <% } else { %>
+    <div class="products-grid">
+      <% products.forEach(product => { %>
+      <div class="product-card">
+        <div class="product-img">
+          <img src="<%= product.image %>" alt="<%= product.name %>" loading="lazy">
+          <span class="stock-badge">Omborda: <%= product.stock %></span>
+        </div>
+        <div class="product-info">
+          <span class="product-cat"><%= product.category %></span>
+          <h3><%= product.name %></h3>
+          <p><%= product.description %></p>
+          <div class="product-footer">
+            <div class="price">
+              <strong><%= product.price.toLocaleString() %> so'm</strong>
+              <small>Min buyurtma: <%= product.minOrder %> dona</small>
+            </div>
+            <a href="/products/<%= product.id %>" class="btn btn-sm">Batafsil</a>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+    <% } %>
+
+  </div>
+</section>
+
+<%- include('partials/footer') %>
