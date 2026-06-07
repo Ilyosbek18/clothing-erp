@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+:root {
+  --bg-base: #07090f;
+  --bg-card: #0d1117;
+  --bg-card2: #111827;
+  --border: #1a2535;
+  --border2: #243040;
+  --accent: #6ee7b7;
+  --accent2: #34d399;
+  --accent-muted: rgba(52,211,153,0.12);
+  --text: #e2ede8;
+  --text2: #7a9ba8;
+  --text3: #3d5a68;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--bg-base);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-card); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideLeft { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+.fade-in { animation: fadeIn 0.4s ease forwards; }
+.slide-left { animation: slideLeft 0.3s ease forwards; }
+.pulse-dot { animation: pulse 2s infinite; }
